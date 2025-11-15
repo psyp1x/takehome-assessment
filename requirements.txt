@@ -2,3 +2,8 @@ fastapi[standard]==0.121.2
 uvicorn[standard]==0.38.0
 psycopg[binary]
 pydantic==1.8.2
+
+# Test dependencies
+pytest==8.3.4
+pytest-cov==6.0.0
+httpx==0.28.1

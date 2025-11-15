@@ -21,4 +21,26 @@ async def get_product(product_id: int):
 @router.post("/products")
 async def create_product(product: ProductCreate):
     """Create a new product."""
-    return ProductService.create_product(product)
+    try:
+        return ProductService.create_product(product)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@router.put("/products/{product_id}")
+async def update_product(product_id: int, product: ProductCreate):
+    """Update an existing product."""
+    try:
+        updated_product = ProductService.update_product(product_id, product)
+        if not updated_product:
+            raise HTTPException(status_code=404, detail="Product not found")
+        return updated_product
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@router.delete("/products/{product_id}")
+async def delete_product(product_id: int):
+    """Delete a product by ID."""
+    deleted = ProductService.delete_product(product_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return {"message": "Product deleted successfully"}
